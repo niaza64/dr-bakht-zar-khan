@@ -24,7 +24,7 @@ window.SITE = {
 
   // Link to the Google Sheet bookings script (see README, "Staff dashboard").
   // Leave "" and bookings still work through WhatsApp, but the dashboard can't count them.
-  bookingsApi: "",
+  bookingsApi: "https://script.google.com/macros/s/AKfycbykyyzueqqapnPf9jGQgBHlvT1Je603ba2zRZiMKWn8GVL1oQuv-BYanZE4SF2iUAaI/exec",
 
   // Put his photo at assets/doctor.jpg (portrait, about 800x1000px).
   photo: "assets/doctor.jpg",
