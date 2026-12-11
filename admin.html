@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clinic dashboard, Dr. Bakht Zar Khan</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Noto+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+body{background:var(--mint-2)}
+.ad-top{background:var(--scrub);color:#fff}
+.ad-top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.ad-top h1{font-size:20px;margin:0;margin-inline-end:auto}
+.ad-top a,.ad-top button{color:#fff}
+.ad-top .btn-line{border-color:rgba(255,255,255,.4);color:#fff;min-height:40px;padding:0 14px;font-size:15px}
+.demo{background:#fff6d6;color:#4a3b00;font-size:14px;padding:10px max(5vw,16px);border-bottom:1px solid #ecd98a}
+.ad{padding-block:24px 60px}
+.datebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.datebar h2{font-size:clamp(24px,3vw,34px);margin:0;margin-inline-end:auto}
+.datebar input[type=date]{width:auto;min-height:44px}
+.datebar .icon-btn{background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font:800 clamp(34px,4vw,46px)/1 var(--ff-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:14.5px}
+.stat.main{background:var(--scrub);border-color:var(--scrub);color:#fff}
+.stat.main span{color:#cdeee6}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h3{font-size:18px;margin-bottom:12px}
+.next{display:flex;gap:14px;align-items:center;padding:14px;border-radius:12px;background:var(--mint);margin-bottom:14px}
+.next .tm{font:800 26px var(--ff-d);color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+.next p{margin:0}
+.tools-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools-row input{flex:1 1 200px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{font:600 14px var(--ff);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--scrub);border-color:var(--scrub);color:#fff}
+.plist{list-style:none;margin:0;padding:0}
+.pt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.pt:first-child{border-top:0}
+.pt .tm{font:700 17px var(--ff-d);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:72px}
+.pt .who b{font-size:16.5px}
+.pt .who small{display:block;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle}
+.b-booked{background:#e6eefc;color:#1d4ea8}.b-arrived{background:#fff1cc;color:#7a5400}.b-seen{background:#dcf5e6;color:#17663a}.b-cancelled{background:#f4e3e1;color:#9b2a20}
+:root.is-dark .b-booked{background:#1b2a44;color:#9cc0ff}:root.is-dark .b-arrived{background:#3a2f12;color:#f5d27a}:root.is-dark .b-seen{background:#12301f;color:#86e0a8}:root.is-dark .b-cancelled{background:#3a1a17;color:#ff9a90}
+.pt .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pt .acts button,.pt .acts a{font:600 14px var(--ff);min-height:38px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pt .acts button:hover,.pt .acts a:hover{border-color:var(--brand)}
+.pt .acts .go{background:var(--scrub);border-color:var(--scrub);color:#fff}
+.pt.dim{opacity:.55}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+.week{display:grid;gap:8px}
+.wk{display:grid;grid-template-columns:76px minmax(0,1fr) 28px;align-items:center;gap:10px;font-size:14.5px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:start;font-family:var(--ff)}
+.wk .bar{height:12px;border-radius:6px;background:var(--mint);overflow:hidden}
+.wk .bar i{display:block;height:100%;background:var(--brand);border-radius:6px}
+.wk b{text-align:end;font-variant-numeric:tabular-nums}
+.wk.sel{font-weight:700;color:var(--brand)}
+.walk{display:grid;gap:10px}
+.walk .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.login{max-width:420px;margin:10vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.login h1{font-size:28px}
+.login p{color:var(--muted)}
+.err{color:var(--sos);font-size:14.5px;min-height:1.2em}
+.upd{color:var(--muted);font-size:13.5px}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pt{grid-template-columns:auto minmax(0,1fr)}.pt .acts{grid-column:1/-1;justify-content:flex-start}.walk .two{grid-template-columns:minmax(0,1fr)}}
+@media print{.ad-top,.demo,.datebar .icon-btn,.datebar input,.tools-row,.filters,.acts,.side,.stats{display:none!important}body{background:#fff}.panel{border:0;padding:0}.split{display:block}}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden><b>Sample data.</b> Connect the Google Sheet (README, "Staff dashboard") to see real bookings. Changes here are not saved.</div>
+
+<section id="login" class="login" hidden>
+  <h1>Clinic dashboard</h1>
+  <p>Enter the staff PIN to see today's patients.</p>
+  <form id="loginForm">
+    <label for="pin">Staff PIN</label>
+    <input id="pin" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn btn-main btn-wide" type="submit">Open dashboard</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header class="ad-top">
+  <div class="wrap">
+    <h1>Dr. Bakht Zar Khan, clinic dashboard</h1>
+    <span class="upd" id="upd" style="color:#cdeee6"></span>
+    <button class="btn btn-line" type="button" id="refresh">Refresh</button>
+    <button class="btn btn-line" type="button" onclick="print()">Print list</button>
+    <button class="btn btn-line" type="button" id="logout">Lock</button>
+  </div>
+</header>
+
+<main class="wrap ad">
+  <div class="datebar">
+    <h2 id="dateTitle">Today</h2>
+    <button class="icon-btn" type="button" id="prev" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <input type="date" id="date" aria-label="Choose date">
+    <button class="icon-btn" type="button" id="next" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="btn btn-line" type="button" id="todayBtn" style="min-height:44px">Today</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="split">
+    <section class="panel" aria-labelledby="listT">
+      <h3 id="listT">Patients</h3>
+      <div id="nextBox"></div>
+      <div class="tools-row"><input id="q" type="search" placeholder="Search name or phone" aria-label="Search patients"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+      <ul class="plist" id="plist" aria-live="polite"></ul>
+    </section>
+
+    <aside class="side" style="display:grid;gap:18px">
+      <section class="panel" aria-labelledby="weekT">
+        <h3 id="weekT">Next 7 days</h3>
+        <div class="week" id="week"></div>
+      </section>
+      <section class="panel" aria-labelledby="walkT">
+        <h3 id="walkT">Add walk-in patient</h3>
+        <form class="walk" id="walkForm">
+          <div><label for="wName">Name</label><input id="wName" required></div>
+          <div class="two">
+            <div><label for="wPhone">Mobile</label><input id="wPhone" type="tel" inputmode="tel"></div>
+            <div><label for="wTime">Time</label><input id="wTime" type="time" required></div>
+          </div>
+          <div><label for="wReason">Problem</label><input id="wReason"></div>
+          <button class="btn btn-main" type="submit">Add to list</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script>
+{
+const S = window.SITE || {}; const API = (S.bookingsApi || "").trim(); const DEMO = !API;
+const $ = q => document.querySelector(q);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const pkNow = (() => {
+  // Current Pakistan time as a local Date. formatToParts works in every modern browser; fallback is fixed UTC+5 (Pakistan has no daylight saving).
+  let F = null;
+  try { F = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); } catch (e) {}
+  return () => {
+    if (F && F.formatToParts) {
+      const o = {}; F.formatToParts(new Date()).forEach(p => { o[p.type] = p.value; });
+      return new Date(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute, +o.second);
+    }
+    const d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + 300) * 60000);
+  };
+})();
+const parse = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const fmtT = hm => { let [h, m] = hm.split(":").map(Number); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return `${h}:${pad(m)} ${ap}`; };
+const root = document.documentElement;
+root.classList.toggle("is-dark", localStorage.getItem("theme") ? localStorage.getItem("theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+if (localStorage.getItem("theme")) root.dataset.theme = localStorage.getItem("theme");
+
+let pin = sessionStorage.getItem("staffPin") || "";
+let day = ymd(pkNow()), list = [], week = [], filter = "all", q = "";
+
+/* sample data for demo mode only */
+function sample(k) {
+  const names = [["Ayesha Bibi", "Lower back pain to left leg, 2 months", "new"], ["Gul Rahman", "Review 6 weeks after lumbar disc surgery", "follow"],
+    ["Imran Khan", "Neck pain, tingling right hand", "new"], ["Shabana", "Headache after fall, CT done", "new"], ["Muhammad Ali", "Carpal tunnel, night numbness", "new"],
+    ["Zarina", "VP shunt review", "follow"], ["Fazal Wahid", "Sciatica, MRI L4-L5", "new"], ["Sana Gul", "Review of brain MRI", "follow"]];
+  const seed = parse(k).getDate(); const now = pkNow(); const isT = k === ymd(now); const nm = now.getHours() * 60 + now.getMinutes();
+  const n = 4 + (seed % 5);
+  return names.slice(0, n).map((x, i) => {
+    const m = 17 * 60 + i * 20; const tm = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+    const st = isT ? (m + 20 < nm ? (i === 2 ? "cancelled" : "seen") : m < nm + 10 ? "arrived" : "booked") : "booked";
+    return { ref: `BZK-DEMO-${i}`, date: k, time: tm, name: x[0], phone: "0300 0000000", age: String(25 + ((seed * (i + 3)) % 45)), visit: x[2], reason: x[1], scan: i % 2 === 0, status: st };
+  });
+}
+const demoStore = {};
+
+async function load() {
+  $("#upd").textContent = "Loading…";
+  if (DEMO) {
+    list = demoStore[day] || (demoStore[day] = sample(day));
+    week = Array.from({ length: 7 }, (_, i) => { const d = parse(day); d.setDate(d.getDate() + i); const k = ymd(d); return { date: k, count: (demoStore[k] || sample(k)).filter(b => b.status !== "cancelled").length }; });
+  } else {
+    try {
+      const r = await fetch(`${API}?action=list&date=${day}&pin=${encodeURIComponent(pin)}`); const j = await r.json();
+      if (!j.ok) { if (j.error === "pin") return lock("That PIN is not correct."); throw new Error(j.error); }
+      list = j.list; week = j.week;
+    } catch (e) { $("#upd").textContent = "Could not load. Check the internet connection."; return; }
+  }
+  $("#upd").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  render();
+}
+
+function render() {
+  const d = parse(day), today = ymd(pkNow());
+  const lbl = day === today ? "Today" : d.toLocaleDateString("en-GB", { weekday: "long" });
+  $("#dateTitle").textContent = `${lbl}, ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`;
+  $("#date").value = day;
+  const live = list.filter(b => b.status !== "cancelled");
+  const c = s => list.filter(b => b.status === s).length;
+  const tiles = [["main", live.length, "patients " + (day === today ? "today" : "booked")], ["", c("booked"), "still to come"], ["", c("arrived"), "waiting in clinic"],
+    ["", c("seen"), "seen"], ["", live.filter(b => b.visit === "new").length, "new patients"], ["", c("cancelled"), "cancelled or no-show"]];
+  $("#stats").innerHTML = tiles.map(t => `<div class="stat ${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></div>`).join("");
+
+  const nx = list.find(b => b.status === "arrived") || list.find(b => b.status === "booked");
+  $("#nextBox").innerHTML = nx ? `<div class="next"><span class="tm">${fmtT(nx.time)}</span><p><b>Next: ${esc(nx.name)}</b><br><span style="color:var(--muted)">${esc(nx.reason || (nx.visit === "new" ? "First visit" : "Follow-up"))}${nx.status === "arrived" ? ", in the waiting room" : ""}</span></p></div>` : "";
+
+  const F = [["all", "All"], ["booked", "To come"], ["arrived", "Waiting"], ["seen", "Seen"], ["cancelled", "Cancelled"]];
+  $("#filters").innerHTML = F.map(f => `<button type="button" data-f="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]} ${f[0] === "all" ? list.length : c(f[0])}</button>`).join("");
+
+  const ql = q.toLowerCase();
+  const rows = list.filter(b => (filter === "all" || b.status === filter) && (!ql || (b.name + " " + b.phone).toLowerCase().includes(ql)));
+  const waNum = p => { let x = String(p).replace(/\D/g, ""); if (x.startsWith("0")) x = "92" + x.slice(1); return x; };
+  $("#plist").innerHTML = rows.length ? rows.map(b => `<li class="pt ${b.status === "seen" || b.status === "cancelled" ? "dim" : ""}">
+      <span class="tm">${fmtT(b.time)}</span>
+      <div class="who"><b>${esc(b.name)}</b>${b.age ? `, ${esc(b.age)}` : ""}<span class="badge b-${esc(b.status)}">${{ booked: "To come", arrived: "Waiting", seen: "Seen", cancelled: "Cancelled" }[b.status] || esc(b.status)}</span>
+        <small>${b.visit === "follow" ? "Follow-up" : "First visit"}${b.scan ? ", has scan" : ""}${b.reason ? ". " + esc(b.reason) : ""}</small>
+        <small>${esc(b.phone)} · ${esc(b.ref)}</small></div>
+      <div class="acts">
+        ${b.status === "booked" ? `<button class="go" data-s="arrived" data-ref="${esc(b.ref)}">Arrived</button>` : ""}
+        ${b.status === "arrived" ? `<button class="go" data-s="seen" data-ref="${esc(b.ref)}">Seen</button>` : ""}
+        ${b.status !== "cancelled" && b.status !== "seen" ? `<button data-s="cancelled" data-ref="${esc(b.ref)}">Cancel</button>` : `<button data-s="booked" data-ref="${esc(b.ref)}">Undo</button>`}
+        ${b.phone ? `<a href="tel:${esc(String(b.phone).replace(/[^\d+]/g, ""))}">Call</a><a href="https://wa.me/${waNum(b.phone)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+      </div></li>`).join("") : `<li class="empty">${list.length ? "No patients match this filter." : "No bookings for this day yet."}</li>`;
+
+  const mx = Math.max(1, ...week.map(w => w.count));
+  $("#week").innerHTML = week.map(w => { const wd = parse(w.date); return `<button type="button" class="wk ${w.date === day ? "sel" : ""}" data-day="${w.date}"><span>${wd.toLocaleDateString("en-GB", { weekday: "short", day: "numeric" })}</span><span class="bar"><i style="width:${(w.count / mx) * 100}%"></i></span><b>${w.count}</b></button>`; }).join("");
+}
+
+async function setStatus(ref, status) {
+  const b = list.find(x => x.ref === ref); if (!b) return;
+  const prev = b.status; b.status = status; render();
+  if (DEMO) return;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "status", pin, ref, status }) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error);
+  } catch (e) { b.status = prev; render(); toast("Not saved. Check the connection and try again."); }
+}
+
+let tT; function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tT); tT = setTimeout(() => el.classList.remove("show"), 3200); }
+function shift(n) { const d = parse(day); d.setDate(d.getDate() + n); day = ymd(d); filter = "all"; load(); }
+function lock(msg) { sessionStorage.removeItem("staffPin"); pin = ""; $("#app").hidden = true; $("#login").hidden = false; $("#loginErr").textContent = msg || ""; $("#pin").focus(); }
+function open_() { $("#login").hidden = true; $("#app").hidden = false; $("#demo").hidden = !DEMO; load(); }
+
+$("#plist").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) setStatus(b.dataset.ref, b.dataset.s); });
+$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
+$("#week").addEventListener("click", e => { const b = e.target.closest("[data-day]"); if (b) { day = b.dataset.day; filter = "all"; load(); } });
+$("#q").addEventListener("input", e => { q = e.target.value.trim(); render(); });
+$("#prev").addEventListener("click", () => shift(-1));
+$("#next").addEventListener("click", () => shift(1));
+$("#todayBtn").addEventListener("click", () => { day = ymd(pkNow()); load(); });
+$("#date").addEventListener("change", e => { if (e.target.value) { day = e.target.value; load(); } });
+$("#refresh").addEventListener("click", load);
+$("#logout").addEventListener("click", () => lock());
+$("#loginForm").addEventListener("submit", e => { e.preventDefault(); pin = $("#pin").value.trim(); sessionStorage.setItem("staffPin", pin); open_(); });
+$("#walkForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const b = { action: "walkin", pin, ref: "WALK-" + Date.now().toString(36).toUpperCase(), date: day, time: $("#wTime").value, name: $("#wName").value.trim(), phone: $("#wPhone").value.trim(), reason: $("#wReason").value.trim(), visit: "new", clinic: 0 };
+  if (!b.name || !b.time) return;
+  if (!DEMO) {
+    try { const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(b) }); const j = await r.json(); if (!j.ok) throw new Error(j.error); }
+    catch (_) { toast("Not saved. Check the connection and try again."); return; }
+  }
+  list.push({ ...b, status: "arrived" }); list.sort((a, c) => a.time.localeCompare(c.time));
+  e.target.reset(); render(); toast(`${b.name} added`);
+});
+setInterval(() => { if (!$("#app").hidden && !document.hidden) load(); }, 60000);
+$("#wTime").value = `${pad(pkNow().getHours())}:${pad(pkNow().getMinutes())}`;
+
+if (DEMO || pin) open_(); else lock();
+}
+</script>
+</body>
+</html>
